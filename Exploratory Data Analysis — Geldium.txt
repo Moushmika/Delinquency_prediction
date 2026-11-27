@@ -1,0 +1,52 @@
+Exploratory Data Analysis — Geldium Delinquency Prediction
+
+1. Dataset Overview
+
+The dataset contains 500 customer records and 19 columns, including demographic, financial, account-related and repayment-history information. The target variable is `Delinquent_Account`, which identifies whether a customer is delinquent.
+
+2. Key Findings
+
+Missing Values
+The dataset contains 70 missing cells across three columns:
+- Income: 39 missing values (7.8%).
+- Loan_Balance: 29 missing values (5.8%).
+- Credit_Score: 2 missing values (0.4%).
+
+These missing values should be investigated and handled using appropriate imputation techniques rather than automatically deleting incomplete records.
+
+Outliers
+The Interquartile Range (IQR) method identified no statistical outliers in the numerical features. However, Credit_Utilization contains values exceeding 100%, with a maximum of approximately 102.6%. These records require validation to distinguish genuine over-limit utilization from data-quality issues.
+
+Target Distribution
+The target variable is imbalanced:
+- Non-delinquent customers: 420 (84%).
+- Delinquent customers: 80 (16%).
+
+This imbalance may affect model performance. Evaluation should therefore emphasize Recall, Precision, F1-score and PR-AUC rather than accuracy alone.
+
+Data Inconsistencies
+The Employment_Status column contains inconsistent labels, including 'Employed', 'employed' and 'EMP'. These categories should be investigated and standardized before encoding.
+
+Repayment Patterns
+The dataset includes six monthly payment-status features containing On-time, Late and Missed categories. These may provide useful historical repayment information, but their timing must be established to prevent target leakage.
+
+Feature Relationships
+Pearson correlation analysis shows weak linear relationships between the numerical features and delinquency. Further analysis using categorical comparisons, visualizations and nonlinear models is required before drawing conclusions about predictive importance.
+
+3. Fields Requiring Attention
+
+The primary modeling concerns are missing financial information, inconsistent employment categories, potentially invalid credit-utilization values, class imbalance, customer identifiers, temporal leakage and potential fairness concerns involving location.
+
+4. Recommendations
+
+1. Investigate missing-value patterns before selecting imputation techniques.
+2. Standardize inconsistent categorical values.
+3. Validate unusual financial values.
+4. Exclude Customer_ID and Delinquent_Account from model input features.
+5. Establish a clear prediction date and historical observation window.
+6. Use stratified splitting and appropriate imbalance-aware evaluation metrics.
+7. Evaluate model fairness and explainability before operational use.
+
+5. Conclusion
+
+The dataset provides a useful starting point for developing a delinquency prediction model. However, data quality, class imbalance, temporal consistency and fairness must be addressed before model training. These preprocessing and validation steps will help establish a more reliable foundation for Geldium's AI-powered collections system.
