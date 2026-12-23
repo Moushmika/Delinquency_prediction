@@ -1,0 +1,49 @@
+accuracy = accuracy_score(y_test, y_pred)
+
+precision = precision_score(y_test, y_pred, zero_division=0)
+
+recall = recall_score(y_test, y_pred, zero_division = 0)
+
+f1 = f1_score(y_test, y_pred, zero_division = 0)
+
+roc_auc = roc_auc_score(y_test, y_prob)
+
+pr_auc = average_precision_score(y_test, y_prob)
+
+metrics = pd.DataFrame({
+    "Metric":["Accuracy","Precision","Recall","F1_Score","ROC_AUC","PR_AUC"],
+    "Score":[accuracy,precision,recall,f1,roc_auc,pr_auc]
+})
+display(metrics.round(4))  
+
+cm = confusion_matrix(y_test, y_pred)
+plt.figure(figsize=(6,5))
+
+sns.heatmap(
+    cm, annot=True, fmt="d", cmap ="Blues",
+    xticklabels=["Not Deliquent","Delinquent"],
+    yticklabels=["Not Delinquent", "Delinquent"]
+)
+
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+
+precision_values, recall_values,thresholds =(precision_recall_curve(y_test,y_prob)
+)
+
+plt.figure(figsize=(8,5))
+plt.plot(
+    thresholds, precision_values[:-1], label="Precision"
+)
+plt.plot(
+    thresholds,recall_values[:-1], label="Recall"
+)
+
+plt.xlabel("Classification Threshold")
+plt.ylabel("Score")
+plt.title("Precision-Recall vs Classification Threshold")
+
+plt.legend()
+plt.grid()
+plt.show()
+
