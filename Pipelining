@@ -1,0 +1,56 @@
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.20,
+    random_state=42,
+    stratify=y
+)
+
+print("Training records:", X_train.shape[0])
+print("Testing records:", X_test.shape[0])
+
+print("\nTraining target distribution:")
+print(y_train.value_counts())
+
+print("\nTesting target distribution:")
+print(y_test.value_counts())
+
+
+
+numerical_features = X.select_dtypes(
+    include=["int64", "float64"]
+).columns.tolist()
+
+categorical_features = X.select_dtypes(
+    include=["object", "category"]
+).columns.tolist()
+
+print("Numerical features:", numerical_features)
+print("Categorical features:", categorical_features)
+
+
+
+
+numerical_pipeline = Pipeline(steps=[
+    ("imputer", SimpleImputer(strategy="median",
+                              add_indicator=True)),
+    ("scaler", StandardScaler())
+])
+
+
+categorical_pipeline = Pipeline(steps=[
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("encoder", OneHotEncoder(
+        handle_unknown="ignore"
+    ))
+])
+
+preprocessor = ColumnTransformer(
+    transformers=[
+        ("num", numerical_pipeline, numerical_features),
+        ("cat", categorical_pipeline, categorical_features)
+    ]
+)
+
+print("Preprocessing pipeline created!")
