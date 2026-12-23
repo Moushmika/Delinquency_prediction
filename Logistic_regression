@@ -1,0 +1,31 @@
+
+logistic_model = Pipeline(steps=[
+    ("preprocessor", preprocessor),
+
+    ("classifier", LogisticRegression(
+        class_weight="balanced",
+        max_iter=2000,
+        random_state=42
+    ))
+])
+
+logistic_model.fit(X_train, y_train)
+
+print("Logistic Regression training completed!")
+
+
+
+
+y_pred = logistic_model.predict(X_test)
+
+y_prob = logistic_model.predict_proba(X_test)[:, 1]
+
+results = pd.DataFrame({
+    "Actual": y_test.values,
+    "Predicted": y_pred,
+    "Delinquency_Probability": y_prob
+})
+
+display(results.head(15))
+
+
