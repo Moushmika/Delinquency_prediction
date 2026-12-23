@@ -1,5 +1,5 @@
 # Delinquency_prediction
-AI driven techniques based prediction model which contributes to early diagnosis of delinquency risks
+Analyze customer financial and repayment behavior to identify delinquency patterns and prepare data for predictive modeling.
 
 ## Algorithms used
 ### Logistic Regression
